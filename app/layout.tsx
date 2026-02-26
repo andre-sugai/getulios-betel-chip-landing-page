@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import { Manrope } from 'next/font/google'
 
 const manrope = Manrope({
@@ -47,6 +48,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-1WWVR3FRZ"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1WWVR3FRZ');
+          `}
+        </Script>
+      </head>
       <body className={`${manrope.variable} font-sans antialiased`}>
         {children}
         <Analytics />
